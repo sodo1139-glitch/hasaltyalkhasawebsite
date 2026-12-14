@@ -1,0 +1,1184 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>اختبار كلمات الوحدة 3 و 4</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            arabic: ['Cairo', 'system-ui', 'sans-serif'],
+            english: ['Inter', 'system-ui', 'sans-serif'],
+          },
+          colors: {
+            brand: {
+              50: '#eef2ff',
+              100: '#e0e7ff',
+              200: '#c7d2fe',
+              500: '#6366f1',
+              600: '#4f46e5',
+              700: '#4338ca',
+              800: '#3730a3',
+              900: '#312e81',
+            }
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    body {
+      font-family: 'Cairo', system-ui, sans-serif;
+    }
+    .en {
+      font-family: 'Inter', system-ui, sans-serif;
+      direction: ltr;
+      unicode-bidi: isolate;
+    }
+    .option-card {
+      transition: transform 0.14s ease, border-color 0.14s ease, background-color 0.14s ease, box-shadow 0.14s ease;
+    }
+    .option-card:not(:disabled):hover {
+      transform: translateY(-1px);
+    }
+    .fade-in {
+      animation: fadeIn 0.25s ease-out;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .pulse-once {
+      animation: pulseOnce 0.35s ease;
+    }
+    @keyframes pulseOnce {
+      0% { transform: scale(1); }
+      50% { transform: scale(1.015); }
+      100% { transform: scale(1); }
+    }
+    /* Custom scrollbar */
+    ::-webkit-scrollbar { width: 8px; height: 8px; }
+    ::-webkit-scrollbar-track { background: transparent; }
+    ::-webkit-scrollbar-thumb { background: rgba(100, 116, 139, 0.3); border-radius: 999px; }
+    ::-webkit-scrollbar-thumb:hover { background: rgba(100, 116, 139, 0.5); }
+  </style>
+</head>
+<body class="min-h-screen bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100 transition-colors duration-200">
+  <!-- Header -->
+  <header class="sticky top-0 z-30 bg-white/85 dark:bg-slate-900/85 backdrop-blur-md border-b border-slate-200/80 dark:border-slate-800">
+    <div class="max-w-4xl mx-auto px-4 py-3 flex items-center justify-between gap-3">
+      <button id="homeLogoBtn" type="button" class="flex items-center gap-2.5 text-right group">
+        <div class="w-9 h-9 rounded-xl bg-brand-600 text-white flex items-center justify-center shadow-sm group-hover:bg-brand-700 transition">
+          <i data-lucide="graduation-cap" class="w-5 h-5"></i>
+        </div>
+        <div>
+          <h1 class="text-sm sm:text-base font-extrabold leading-tight">كلمات الوحدة 3 و 4</h1>
+          <p class="text-[11px] text-slate-500 dark:text-slate-400 leading-tight">اختبار اختيار من متعدد (42 كلمة)</p>
+        </div>
+      </button>
+
+      <div class="flex items-center gap-1.5 sm:gap-2">
+        <nav class="flex items-center bg-slate-100 dark:bg-slate-800 p-1 rounded-xl">
+          <button id="navQuizBtn" type="button" class="px-3 py-1.5 rounded-lg text-xs sm:text-sm font-bold transition bg-white dark:bg-slate-900 text-brand-700 dark:text-brand-300 shadow-sm">
+            الاختبار
+          </button>
+          <button id="navReviewBtn" type="button" class="px-3 py-1.5 rounded-lg text-xs sm:text-sm font-bold transition text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white">
+            المراجعة
+          </button>
+        </nav>
+
+        <button id="soundToggleBtn" type="button" title="تشغيل/كتم المؤثرات الصوتية" class="p-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-600 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800 transition">
+          <i data-lucide="volume-2" class="w-4 h-4"></i>
+        </button>
+
+        <button id="themeToggleBtn" type="button" title="الوضع الليلي" class="p-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-600 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800 transition">
+          <i data-lucide="moon" class="w-4 h-4"></i>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="max-w-4xl mx-auto px-4 py-6 sm:py-8">
+    <!-- ==================== SETUP VIEW ==================== -->
+    <section id="setupView" class="fade-in space-y-5">
+      <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm overflow-hidden">
+        <div class="bg-gradient-to-l from-brand-700 via-brand-600 to-indigo-600 px-6 py-6 text-white">
+          <div class="flex flex-wrap items-center justify-between gap-3">
+            <div>
+              <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-white/15 text-xs font-semibold mb-2">
+                <i data-lucide="check-circle-2" class="w-3.5 h-3.5"></i>
+                بدون الكلمات الإضافية من القراءة
+              </span>
+              <h2 class="text-xl sm:text-2xl font-extrabold">اختبر نفسك في كلمات الوحدتين 3 و 4</h2>
+              <p class="text-indigo-100 text-sm mt-1">
+                يشمل كلمات Vocabulary Building و Quick Check و Real Talk — جاهز للمذاكرة السريعة.
+              </p>
+            </div>
+            <div class="bg-white/15 rounded-2xl px-4 py-2.5 text-center backdrop-blur-sm">
+              <div id="setupTotalCount" class="text-2xl font-extrabold leading-none">42</div>
+              <div class="text-[11px] text-indigo-100 mt-1">كلمة مختارة</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="p-5 sm:p-6 space-y-6">
+          <!-- Unit selection -->
+          <div>
+            <label class="block text-sm font-bold text-slate-800 dark:text-slate-200 mb-2.5">1. اختر الوحدة:</label>
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+              <button type="button" data-unit="all" class="unit-btn active p-3.5 rounded-xl border-2 text-right transition border-brand-600 bg-brand-50/70 dark:bg-brand-900/25">
+                <div class="font-bold text-sm">الوحدتان معاً</div>
+                <div class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">42 كلمة كاملة</div>
+              </button>
+              <button type="button" data-unit="3" class="unit-btn p-3.5 rounded-xl border-2 text-right transition border-slate-200 dark:border-slate-700 hover:border-brand-300">
+                <div class="font-bold text-sm">الوحدة 3 <span class="en text-xs font-medium text-slate-500">(Far and Away)</span></div>
+                <div class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">20 كلمة</div>
+              </button>
+              <button type="button" data-unit="4" class="unit-btn p-3.5 rounded-xl border-2 text-right transition border-slate-200 dark:border-slate-700 hover:border-brand-300">
+                <div class="font-bold text-sm">الوحدة 4 <span class="en text-xs font-medium text-slate-500">(TV Around the World)</span></div>
+                <div class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">22 كلمة</div>
+              </button>
+            </div>
+          </div>
+
+          <!-- Section selection -->
+          <div>
+            <label class="block text-sm font-bold text-slate-800 dark:text-slate-200 mb-2.5">2. اختر الأقسام المطلوبة:</label>
+            <div class="flex flex-wrap gap-2">
+              <label class="section-chip cursor-pointer inline-flex items-center gap-2 px-3.5 py-2 rounded-xl border-2 border-brand-600 bg-brand-50/70 dark:bg-brand-900/25 text-sm font-semibold select-none">
+                <input type="checkbox" value="Vocabulary Building" class="section-cb accent-brand-600 w-4 h-4" checked />
+                <span class="en font-semibold">Vocabulary Building</span>
+                <span class="text-xs text-slate-500 dark:text-slate-400">(16)</span>
+              </label>
+              <label class="section-chip cursor-pointer inline-flex items-center gap-2 px-3.5 py-2 rounded-xl border-2 border-brand-600 bg-brand-50/70 dark:bg-brand-900/25 text-sm font-semibold select-none">
+                <input type="checkbox" value="Quick Check" class="section-cb accent-brand-600 w-4 h-4" checked />
+                <span class="en font-semibold">Quick Check</span>
+                <span class="text-xs text-slate-500 dark:text-slate-400">(14)</span>
+              </label>
+              <label class="section-chip cursor-pointer inline-flex items-center gap-2 px-3.5 py-2 rounded-xl border-2 border-brand-600 bg-brand-50/70 dark:bg-brand-900/25 text-sm font-semibold select-none">
+                <input type="checkbox" value="Real Talk" class="section-cb accent-brand-600 w-4 h-4" checked />
+                <span>الكلام العامي <span class="en font-semibold">(Real Talk)</span></span>
+                <span class="text-xs text-slate-500 dark:text-slate-400">(12)</span>
+              </label>
+            </div>
+            <p id="sectionError" class="hidden text-xs text-rose-600 dark:text-rose-400 font-semibold mt-2">
+              اختر قسماً واحداً على الأقل لبدء الاختبار.
+            </p>
+          </div>
+
+          <!-- Quiz Mode -->
+          <div>
+            <label class="block text-sm font-bold text-slate-800 dark:text-slate-200 mb-2.5">3. طريقة الأسئلة:</label>
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+              <button type="button" data-mode="def-to-word" class="mode-btn active p-3.5 rounded-xl border-2 text-right transition border-brand-600 bg-brand-50/70 dark:bg-brand-900/25">
+                <div class="font-bold text-sm">التعريف ← الكلمة</div>
+                <div class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">يعطيك التعريف بالإنجليزي وتختار الكلمة</div>
+              </button>
+              <button type="button" data-mode="word-to-def" class="mode-btn p-3.5 rounded-xl border-2 text-right transition border-slate-200 dark:border-slate-700 hover:border-brand-300">
+                <div class="font-bold text-sm">الكلمة ← التعريف</div>
+                <div class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">يعطيك الكلمة وتختار التعريف الصحيح</div>
+              </button>
+              <button type="button" data-mode="mixed" class="mode-btn p-3.5 rounded-xl border-2 text-right transition border-slate-200 dark:border-slate-700 hover:border-brand-300">
+                <div class="font-bold text-sm">مختلط</div>
+                <div class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">ينوّع بين النوعين عشوائياً</div>
+              </button>
+            </div>
+          </div>
+
+          <!-- Extra Options -->
+          <div class="flex flex-wrap items-center gap-x-6 gap-y-2 pt-1">
+            <label class="inline-flex items-center gap-2 text-sm text-slate-700 dark:text-slate-300 cursor-pointer">
+              <input id="shuffleOpt" type="checkbox" checked class="accent-brand-600 w-4 h-4" />
+              ترتيب عشوائي للأسئلة
+            </label>
+            <label class="inline-flex items-center gap-2 text-sm text-slate-700 dark:text-slate-300 cursor-pointer">
+              <input id="showArabicAlwaysOpt" type="checkbox" class="accent-brand-600 w-4 h-4" />
+              إظهار المعنى بالعربي مع السؤال مباشرة
+            </label>
+          </div>
+
+          <!-- Start Button -->
+          <div class="pt-2 flex flex-col sm:flex-row gap-3">
+            <button id="startQuizBtn" type="button" class="flex-1 inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl bg-brand-600 hover:bg-brand-700 text-white font-bold text-base shadow-sm transition active:scale-[0.99]">
+              <i data-lucide="play" class="w-5 h-5"></i>
+              ابدأ الاختبار الآن
+            </button>
+            <button id="openReviewFromSetupBtn" type="button" class="inline-flex items-center justify-center gap-2 px-5 py-3.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 hover:bg-slate-100 dark:hover:bg-slate-700 font-bold text-sm transition">
+              <i data-lucide="book-open" class="w-4 h-4"></i>
+              تصفح جدول الكلمات
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Compact Notice Card -->
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs sm:text-sm">
+        <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-3.5 flex items-start gap-3">
+          <div class="w-8 h-8 rounded-lg bg-emerald-50 dark:bg-emerald-900/30 text-emerald-600 dark:text-emerald-400 flex items-center justify-center shrink-0">
+            <i data-lucide="shield-check" class="w-4 h-4"></i>
+          </div>
+          <div>
+            <div class="font-bold">مطابق للملف تماماً</div>
+            <div class="text-slate-500 dark:text-slate-400 mt-0.5">تم استبعاد كل الكلمات الإضافية من القراءة.</div>
+          </div>
+        </div>
+        <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-3.5 flex items-start gap-3">
+          <div class="w-8 h-8 rounded-lg bg-amber-50 dark:bg-amber-900/30 text-amber-600 dark:text-amber-400 flex items-center justify-center shrink-0">
+            <i data-lucide="keyboard" class="w-4 h-4"></i>
+          </div>
+          <div>
+            <div class="font-bold">اختصارات سريعة</div>
+            <div class="text-slate-500 dark:text-slate-400 mt-0.5">أرقام 1–4 للاختيار و Enter للسؤال التالي.</div>
+          </div>
+        </div>
+        <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-3.5 flex items-start gap-3">
+          <div class="w-8 h-8 rounded-lg bg-indigo-50 dark:bg-indigo-900/30 text-indigo-600 dark:text-indigo-400 flex items-center justify-center shrink-0">
+            <i data-lucide="rotate-ccw" class="w-4 h-4"></i>
+          </div>
+          <div>
+            <div class="font-bold">مراجعة الأخطاء</div>
+            <div class="text-slate-500 dark:text-slate-400 mt-0.5">بعد النهاية تقدر تعيد اختبار الكلمات الخطأ فقط.</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== QUIZ VIEW ==================== -->
+    <section id="quizView" class="hidden fade-in space-y-4">
+      <!-- Top status bar -->
+      <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-4 shadow-sm space-y-3">
+        <div class="flex flex-wrap items-center justify-between gap-2 text-sm">
+          <div class="flex items-center gap-2">
+            <button id="exitQuizBtn" type="button" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg text-xs font-bold text-slate-600 dark:text-slate-300 bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 transition">
+              <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
+              رجوع
+            </button>
+            <span id="questionCounter" class="font-extrabold text-slate-800 dark:text-slate-100">سؤال 1 من 42</span>
+          </div>
+          <div class="flex items-center gap-2 text-xs font-bold">
+            <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-emerald-50 dark:bg-emerald-900/30 text-emerald-700 dark:text-emerald-300">
+              <i data-lucide="check" class="w-3.5 h-3.5"></i>
+              <span id="scoreCorrect">0</span>
+            </span>
+            <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-rose-50 dark:bg-rose-900/30 text-rose-700 dark:text-rose-300">
+              <i data-lucide="x" class="w-3.5 h-3.5"></i>
+              <span id="scoreWrong">0</span>
+            </span>
+            <span id="streakBadge" class="hidden inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-amber-50 dark:bg-amber-900/30 text-amber-700 dark:text-amber-300">
+              <i data-lucide="flame" class="w-3.5 h-3.5"></i>
+              <span id="streakCount">0</span>
+            </span>
+          </div>
+        </div>
+        <div class="w-full h-2.5 bg-slate-100 dark:bg-slate-800 rounded-full overflow-hidden">
+          <div id="progressBar" class="h-full bg-brand-600 rounded-full transition-all duration-300" style="width: 0%;"></div>
+        </div>
+      </div>
+
+      <!-- Question Card -->
+      <div id="questionCard" class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-5 sm:p-7 shadow-sm space-y-5">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div class="flex flex-wrap items-center gap-2">
+            <span id="qUnitBadge" class="px-2.5 py-1 rounded-lg text-xs font-bold bg-brand-50 dark:bg-brand-900/30 text-brand-700 dark:text-brand-300">الوحدة 3</span>
+            <span id="qSectionBadge" class="en px-2.5 py-1 rounded-lg text-xs font-semibold bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">Vocabulary Building</span>
+          </div>
+          <div class="flex items-center gap-2">
+            <button id="hintBtn" type="button" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-bold border border-amber-200 dark:border-amber-800 bg-amber-50 dark:bg-amber-900/20 text-amber-700 dark:text-amber-300 hover:bg-amber-100 dark:hover:bg-amber-900/40 transition">
+              <i data-lucide="lightbulb" class="w-3.5 h-3.5"></i>
+              تلميح عربي
+            </button>
+            <button id="speakPromptBtn" type="button" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-bold border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-700 transition">
+              <i data-lucide="volume-2" class="w-3.5 h-3.5"></i>
+              اسمع
+            </button>
+          </div>
+        </div>
+
+        <div class="space-y-2 py-2">
+          <p id="qInstruction" class="text-xs sm:text-sm font-semibold text-slate-500 dark:text-slate-400">اختر الكلمة الصحيحة لهذا التعريف:</p>
+          <div id="qPromptText" class="en text-xl sm:text-2xl font-bold text-slate-900 dark:text-white leading-snug text-center bg-slate-50 dark:bg-slate-800/70 rounded-2xl px-5 py-6 border border-slate-100 dark:border-slate-800">
+            not spoiled
+          </div>
+          <div id="qHintBox" class="hidden text-center text-sm font-semibold text-amber-800 dark:text-amber-200 bg-amber-50 dark:bg-amber-900/25 border border-amber-200/80 dark:border-amber-800/70 rounded-xl px-4 py-2.5">
+          </div>
+        </div>
+
+        <!-- Options -->
+        <div id="optionsContainer" class="grid grid-cols-1 gap-2.5"></div>
+
+        <!-- Feedback box -->
+        <div id="feedbackBox" class="hidden rounded-2xl p-4 border fade-in space-y-2">
+          <div class="flex items-center justify-between gap-2">
+            <div id="feedbackTitle" class="font-extrabold text-sm sm:text-base flex items-center gap-2"></div>
+            <button id="speakWordFeedbackBtn" type="button" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg text-xs font-bold bg-white/70 dark:bg-slate-900/50 border border-current/20 hover:opacity-80 transition">
+              <i data-lucide="volume-2" class="w-3.5 h-3.5"></i>
+              نطق الكلمة
+            </button>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs sm:text-sm pt-1">
+            <div class="bg-white/60 dark:bg-slate-900/40 rounded-xl px-3 py-2">
+              <span class="text-slate-500 dark:text-slate-400 block text-[11px]">الكلمة والنطق:</span>
+              <span id="fbWord" class="en font-bold text-base"></span>
+              <span id="fbPron" class="text-xs font-semibold text-slate-600 dark:text-slate-300 mr-2"></span>
+            </div>
+            <div class="bg-white/60 dark:bg-slate-900/40 rounded-xl px-3 py-2">
+              <span class="text-slate-500 dark:text-slate-400 block text-[11px]">المعنى بالعربي:</span>
+              <span id="fbArabic" class="font-bold"></span>
+            </div>
+          </div>
+          <div class="bg-white/60 dark:bg-slate-900/40 rounded-xl px-3 py-2 text-xs sm:text-sm">
+            <span class="text-slate-500 dark:text-slate-400 block text-[11px]">التعريف بالإنجليزي:</span>
+            <span id="fbDef" class="en font-medium"></span>
+          </div>
+        </div>
+
+        <!-- Next button -->
+        <div class="pt-1 flex items-center justify-between gap-3">
+          <span class="text-[11px] text-slate-400 hidden sm:inline">تلميح: اضغط 1–4 للاختيار، ثم Enter للتالي</span>
+          <button id="nextBtn" type="button" disabled class="mr-auto inline-flex items-center justify-center gap-2 px-6 py-3 rounded-xl font-bold text-sm transition disabled:opacity-40 disabled:cursor-not-allowed bg-brand-600 hover:bg-brand-700 text-white shadow-sm">
+            <span id="nextBtnText">السؤال التالي</span>
+            <i data-lucide="arrow-left" class="w-4 h-4"></i>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== RESULTS VIEW ==================== -->
+    <section id="resultsView" class="hidden fade-in space-y-5">
+      <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-6 sm:p-8 shadow-sm text-center space-y-4">
+        <div id="resultIconWrap" class="w-16 h-16 mx-auto rounded-2xl bg-brand-50 dark:bg-brand-900/30 text-brand-600 dark:text-brand-400 flex items-center justify-center">
+          <i data-lucide="trophy" class="w-8 h-8"></i>
+        </div>
+        <div>
+          <h2 id="resultHeading" class="text-2xl font-extrabold">أحسنت! انتهى الاختبار</h2>
+          <p id="resultSubtext" class="text-sm text-slate-500 dark:text-slate-400 mt-1"></p>
+        </div>
+
+        <div class="grid grid-cols-3 gap-3 max-w-md mx-auto pt-2">
+          <div class="bg-slate-50 dark:bg-slate-800 rounded-xl p-3">
+            <div id="resPercent" class="text-2xl font-extrabold text-brand-600 dark:text-brand-400">0%</div>
+            <div class="text-xs text-slate-500 dark:text-slate-400">النسبة</div>
+          </div>
+          <div class="bg-emerald-50 dark:bg-emerald-900/25 rounded-xl p-3">
+            <div id="resCorrect" class="text-2xl font-extrabold text-emerald-600 dark:text-emerald-400">0</div>
+            <div class="text-xs text-emerald-700/80 dark:text-emerald-300/80">إجابات صحيحة</div>
+          </div>
+          <div class="bg-rose-50 dark:bg-rose-900/25 rounded-xl p-3">
+            <div id="resWrong" class="text-2xl font-extrabold text-rose-600 dark:text-rose-400">0</div>
+            <div class="text-xs text-rose-700/80 dark:text-rose-300/80">أخطاء</div>
+          </div>
+        </div>
+
+        <!-- Category Breakdown -->
+        <div id="resBreakdown" class="grid grid-cols-1 sm:grid-cols-3 gap-2.5 max-w-2xl mx-auto pt-2 text-right"></div>
+
+        <!-- Action buttons -->
+        <div class="flex flex-wrap items-center justify-center gap-3 pt-3">
+          <button id="retryMistakesBtn" type="button" class="hidden inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-rose-600 hover:bg-rose-700 text-white font-bold text-sm shadow-sm transition">
+            <i data-lucide="rotate-ccw" class="w-4 h-4"></i>
+            إعادة اختبار الأخطاء فقط (<span id="retryMistakesCount">0</span>)
+          </button>
+          <button id="restartSameBtn" type="button" class="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-brand-600 hover:bg-brand-700 text-white font-bold text-sm shadow-sm transition">
+            <i data-lucide="refresh-cw" class="w-4 h-4"></i>
+            إعادة الاختبار
+          </button>
+          <button id="backToSetupBtn" type="button" class="inline-flex items-center gap-2 px-5 py-3 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 hover:bg-slate-100 dark:hover:bg-slate-700 font-bold text-sm transition">
+            الإعدادات
+          </button>
+        </div>
+      </div>
+
+      <!-- Wrong Answers List -->
+      <div id="mistakesListCard" class="hidden bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-5 sm:p-6 shadow-sm space-y-3">
+        <h3 class="font-extrabold text-base flex items-center gap-2 text-rose-600 dark:text-rose-400">
+          <i data-lucide="alert-circle" class="w-5 h-5"></i>
+          الكلمات التي تحتاج مراجعة
+        </h3>
+        <div id="mistakesList" class="divide-y divide-slate-100 dark:divide-slate-800"></div>
+      </div>
+    </section>
+
+    <!-- ==================== REVIEW VIEW ==================== -->
+    <section id="reviewView" class="hidden fade-in space-y-4">
+      <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-4 sm:p-5 shadow-sm space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <h2 class="text-lg font-extrabold">جدول المراجعة الكامل (42 كلمة)</h2>
+            <p class="text-xs text-slate-500 dark:text-slate-400">الكلمة على اليمين، التعريف بالإنجليزي بالوسط، والمعنى بالعربي على اليسار — بدون الكلمات الإضافية.</p>
+          </div>
+          <div class="flex flex-wrap items-center gap-2">
+            <button id="toggleHideDefBtn" type="button" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-bold border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 hover:bg-slate-100 dark:hover:bg-slate-700 transition">
+              <i data-lucide="eye-off" class="w-3.5 h-3.5"></i>
+              <span>إخفاء التعريف للاختبار الذاتي</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Filters -->
+        <div class="flex flex-col sm:flex-row gap-2.5">
+          <div class="relative flex-1">
+            <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute right-3 top-1/2 -translate-y-1/2"></i>
+            <input id="reviewSearch" type="text" placeholder="ابحث عن كلمة أو معنى أو تعريف..." class="w-full pr-9 pl-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-sm focus:outline-none focus:ring-2 focus:ring-brand-500" />
+          </div>
+          <select id="reviewUnitFilter" class="px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-sm font-semibold focus:outline-none focus:ring-2 focus:ring-brand-500">
+            <option value="all">كل الوحدات (42)</option>
+            <option value="3">الوحدة 3 (20)</option>
+            <option value="4">الوحدة 4 (22)</option>
+          </select>
+          <select id="reviewSectionFilter" class="px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-sm font-semibold focus:outline-none focus:ring-2 focus:ring-brand-500">
+            <option value="all">كل الأقسام</option>
+            <option value="Vocabulary Building">Vocabulary Building</option>
+            <option value="Quick Check">Quick Check</option>
+            <option value="Real Talk">Real Talk</option>
+          </select>
+        </div>
+
+        <div id="reviewCountLabel" class="text-xs font-bold text-slate-500 dark:text-slate-400">عرض 42 كلمة</div>
+
+        <!-- Table -->
+        <div class="overflow-x-auto rounded-xl border border-slate-200 dark:border-slate-800">
+          <table class="w-full text-sm border-collapse">
+            <thead>
+              <tr class="bg-slate-900 text-white text-xs">
+                <th class="py-3 px-3 text-center w-10">#</th>
+                <th class="py-3 px-3 text-right whitespace-nowrap">الكلمة</th>
+                <th class="py-3 px-3 text-left en">التعريف بالإنجليزي</th>
+                <th class="py-3 px-3 text-right">المعنى بالعربي</th>
+                <th class="py-3 px-3 text-center w-14">نطق</th>
+              </tr>
+            </thead>
+            <tbody id="reviewTableBody" class="divide-y divide-slate-200 dark:divide-slate-800 bg-white dark:bg-slate-900"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="max-w-4xl mx-auto px-4 pb-8 pt-2 text-center text-xs text-slate-400 dark:text-slate-500">
+    تم استخراج جميع الكلمات (42 كلمة) من ملف «كلمات الوحدة 3 و 4» مع استبعاد الكلمات الإضافية من القراءة.
+  </footer>
+
+  <script>
+    // ==================== EXACT VOCABULARY DATA (NO EXTRA READING WORDS) ====================
+    const VOCAB_DATA = [
+      // Unit 3 - Vocabulary Building (page 39) — 9 words
+      { id: 'u3_vb_1', unit: 3, unitName: 'Far and Away', section: 'Vocabulary Building', word: 'pristine', pron: 'بريستين', def: 'not spoiled', ar: 'نظيف وجديد، ما أحد خرّبه أبدًا' },
+      { id: 'u3_vb_2', unit: 3, unitName: 'Far and Away', section: 'Vocabulary Building', word: 'preserve', pron: 'بريزيرف', def: 'to keep safe from injury, harm, or destruction', ar: 'يحافظ على الشيء ويحميه عشان ما يتخرب' },
+      { id: 'u3_vb_3', unit: 3, unitName: 'Far and Away', section: 'Vocabulary Building', word: 'conservation', pron: 'كونسيرفيشن', def: 'careful protection of something', ar: 'الحماية والمحافظة، وما تسرف' },
+      { id: 'u3_vb_4', unit: 3, unitName: 'Far and Away', section: 'Vocabulary Building', word: 'incentive', pron: 'إنـسنتف', def: 'something that causes a person to act', ar: 'حافز، يعني شيء يخليك تبغى تسوي الشغلة' },
+      { id: 'u3_vb_5', unit: 3, unitName: 'Far and Away', section: 'Vocabulary Building', word: 'deforestation', pron: 'دي فورستيشن', def: 'the action of cutting down trees to clear forests', ar: 'قطع الأشجار وإزالة الغابات' },
+      { id: 'u3_vb_6', unit: 3, unitName: 'Far and Away', section: 'Vocabulary Building', word: 'characteristics', pron: 'كاركتريستكس', def: 'distinguishing traits or qualities', ar: 'الصفات والخصائص اللي تميّز الشيء' },
+      { id: 'u3_vb_7', unit: 3, unitName: 'Far and Away', section: 'Vocabulary Building', word: 'remote', pron: 'ريموت', def: 'geographically isolated', ar: 'بعيد جدًا ومعزول، ما حوله أحد' },
+      { id: 'u3_vb_8', unit: 3, unitName: 'Far and Away', section: 'Vocabulary Building', word: 'reduction', pron: 'ريدكشن', def: 'lessening, diminishing', ar: 'تقليل ونقصان' },
+      { id: 'u3_vb_9', unit: 3, unitName: 'Far and Away', section: 'Vocabulary Building', word: 'lush', pron: 'لش', def: 'abundantly green, fertile', ar: 'أخضر وكثيف ومليان نباتات' },
+
+      // Unit 3 - Quick Check (page 35) — 6 words
+      { id: 'u3_qc_1', unit: 3, unitName: 'Far and Away', section: 'Quick Check', word: 'commercial', pron: 'كوميرشل', def: 'related to buying and selling to make money', ar: 'تجاري، يعني شيء هدفه الفلوس والربح' },
+      { id: 'u3_qc_2', unit: 3, unitName: 'Far and Away', section: 'Quick Check', word: 'relatively', pron: 'ريلتفلي', def: 'when compared to other things', ar: 'نسبيًا، يعني "إذا قارنّاه بغيره"' },
+      { id: 'u3_qc_3', unit: 3, unitName: 'Far and Away', section: 'Quick Check', word: 'undisturbed', pron: 'أندستيربد', def: 'not bothered or interrupted', ar: 'ما أحد أزعجه، هادي ومرتاح' },
+      { id: 'u3_qc_4', unit: 3, unitName: 'Far and Away', section: 'Quick Check', word: 'ecosystem', pron: 'إيكوسستم', def: 'all the plants and animals living together in one area', ar: 'النظام البيئي: كل الحيوانات والنباتات اللي عايشة مع بعض في مكان واحد' },
+      { id: 'u3_qc_5', unit: 3, unitName: 'Far and Away', section: 'Quick Check', word: 'surface', pron: 'سيرفس', def: 'the top or outside part of something', ar: 'السطح، يعني الجزء اللي فوق' },
+      { id: 'u3_qc_6', unit: 3, unitName: 'Far and Away', section: 'Quick Check', word: 'widespread', pron: 'وايد سبريد', def: 'happening in many places; very common', ar: 'منتشر في كل مكان' },
+
+      // Unit 3 - Real Talk — 5 items
+      { id: 'u3_rt_1', unit: 3, unitName: 'Far and Away', section: 'Real Talk', word: 'red-eye', pron: '', def: 'overnight (flight)', ar: 'رحلة طيران ليلية' },
+      { id: 'u3_rt_2', unit: 3, unitName: 'Far and Away', section: 'Real Talk', word: 'crummy', pron: '', def: 'bad', ar: 'سيء، خايس' },
+      { id: 'u3_rt_3', unit: 3, unitName: 'Far and Away', section: 'Real Talk', word: "don't get it", pron: '', def: "don't understand", ar: 'ما فهمت' },
+      { id: 'u3_rt_4', unit: 3, unitName: 'Far and Away', section: 'Real Talk', word: 'a drag', pron: '', def: 'a disappointment', ar: 'شيء يخيّب الأمل' },
+      { id: 'u3_rt_5', unit: 3, unitName: 'Far and Away', section: 'Real Talk', word: 'Awesome!', pron: '', def: 'Terrific!', ar: 'رهيب!' },
+
+      // Unit 4 - Vocabulary Building (page 59) — 7 words
+      { id: 'u4_vb_1', unit: 4, unitName: 'TV Around the World', section: 'Vocabulary Building', word: 'evolution', pron: 'إيفولوشن', def: 'the gradual change and development of an idea', ar: 'التطور شوي شوي مع الوقت' },
+      { id: 'u4_vb_2', unit: 4, unitName: 'TV Around the World', section: 'Vocabulary Building', word: 'distinct', pron: 'دستنكت', def: 'clearly different', ar: 'مختلف بشكل واضح عن غيره' },
+      { id: 'u4_vb_3', unit: 4, unitName: 'TV Around the World', section: 'Vocabulary Building', word: 'prototype', pron: 'بروتو تايب', def: 'a model used to test a new machine, car, etc.', ar: 'النموذج الأول، نسخة تجريبية قبل ما يصنعون الشيء الحقيقي' },
+      { id: 'u4_vb_4', unit: 4, unitName: 'TV Around the World', section: 'Vocabulary Building', word: 'transmit', pron: 'ترانزمت', def: 'send out', ar: 'يرسل أو يبث (صورة أو صوت من مكان لمكان)' },
+      { id: 'u4_vb_5', unit: 4, unitName: 'TV Around the World', section: 'Vocabulary Building', word: 'patent', pron: 'پاتنت', def: 'obtain the right to make or sell a new invention or product', ar: 'براءة اختراع: ورقة رسمية تقول "هذا اختراعي أنا، وما أحد غيري يصنعه أو يبيعه"' },
+      { id: 'u4_vb_6', unit: 4, unitName: 'TV Around the World', section: 'Vocabulary Building', word: 'milestone', pron: 'مايلستون', def: 'a very important event in the development of something', ar: 'حدث مهم جدًا، خطوة كبيرة في الطريق' },
+      { id: 'u4_vb_7', unit: 4, unitName: 'TV Around the World', section: 'Vocabulary Building', word: 'affluence', pron: 'أفلونس', def: 'having plenty of money and possessions', ar: 'الثراء والغنى، يعني فلوس وأغراض كثيرة' },
+
+      // Unit 4 - Quick Check (page 55) — 8 words
+      { id: 'u4_qc_1', unit: 4, unitName: 'TV Around the World', section: 'Quick Check', word: 'air', pron: 'إير', def: 'to transmit to an audience by radio or television station', ar: 'يعرض برنامج في التلفزيون' },
+      { id: 'u4_qc_2', unit: 4, unitName: 'TV Around the World', section: 'Quick Check', word: 'broadcast', pron: 'برودكاست', def: 'to transmit to an audience by radio or television station', ar: 'يبث (في التلفزيون أو الراديو)' },
+      { id: 'u4_qc_3', unit: 4, unitName: 'TV Around the World', section: 'Quick Check', word: 'plot', pron: 'بلوت', def: 'to plan something secretly', ar: 'يخطط لشيء بالسر (غالبًا شيء شرير)' },
+      { id: 'u4_qc_4', unit: 4, unitName: 'TV Around the World', section: 'Quick Check', word: 'prosperous', pron: 'پروسپرس', def: 'someone who has had financial success', ar: 'ناجح وعنده فلوس كثير' },
+      { id: 'u4_qc_5', unit: 4, unitName: 'TV Around the World', section: 'Quick Check', word: 'inspiring', pron: 'إنسبايرنق', def: 'something that causes a feeling of excitement and strong desire to do something important', ar: 'ملهم، يخليك متحمس تسوي شيء عظيم' },
+      { id: 'u4_qc_6', unit: 4, unitName: 'TV Around the World', section: 'Quick Check', word: 'contestants', pron: 'كونتيستنتس', def: 'people who take part in a contest', ar: 'المتسابقين، الناس اللي يشاركون في مسابقة' },
+      { id: 'u4_qc_7', unit: 4, unitName: 'TV Around the World', section: 'Quick Check', word: 'puzzling', pron: 'پزلنق', def: 'something that is difficult to understand or solve', ar: 'محيّر وصعب تفهمه' },
+      { id: 'u4_qc_8', unit: 4, unitName: 'TV Around the World', section: 'Quick Check', word: 'version', pron: 'ڤيرجن', def: 'a variation of an earlier or original thing', ar: 'نسخة (من شيء أصلي، بس فيها تغيير)' },
+
+      // Unit 4 - Real Talk — 7 items
+      { id: 'u4_rt_1', unit: 4, unitName: 'TV Around the World', section: 'Real Talk', word: 'get a kick out of', pron: '', def: 'enjoy', ar: 'يستانس بالشيء' },
+      { id: 'u4_rt_2', unit: 4, unitName: 'TV Around the World', section: 'Real Talk', word: 'remote', pron: '', def: 'remote control', ar: 'الريموت' },
+      { id: 'u4_rt_3', unit: 4, unitName: 'TV Around the World', section: 'Real Talk', word: 'bugs', pron: '', def: 'annoys', ar: 'يضايق، يقهر' },
+      { id: 'u4_rt_4', unit: 4, unitName: 'TV Around the World', section: 'Real Talk', word: 'all', pron: '', def: 'very, completely', ar: 'مرّة، كثير' },
+      { id: 'u4_rt_5', unit: 4, unitName: 'TV Around the World', section: 'Real Talk', word: "C'mon", pron: '', def: 'Come on', ar: 'يلا!' },
+      { id: 'u4_rt_6', unit: 4, unitName: 'TV Around the World', section: 'Real Talk', word: 'couch potato', pron: '', def: 'someone who watches too much TV', ar: 'واحد يطالع تلفزيون كثير' },
+      { id: 'u4_rt_7', unit: 4, unitName: 'TV Around the World', section: 'Real Talk', word: 'Nah', pron: '', def: 'No', ar: 'لا' },
+    ];
+
+    // ==================== STATE ====================
+    const state = {
+      selectedUnit: 'all',
+      selectedSections: new Set(['Vocabulary Building', 'Quick Check', 'Real Talk']),
+      mode: 'def-to-word',
+      shuffle: true,
+      showArabicAlways: false,
+      soundEnabled: true,
+      hideDefInReview: false,
+
+      // Quiz runtime
+      questions: [],
+      currentIndex: 0,
+      answered: false,
+      correctCount: 0,
+      wrongCount: 0,
+      streak: 0,
+      mistakes: [],
+      resultsBySection: {},
+      activeTab: 'quiz',
+    };
+
+    // ==================== AUDIO HELPERS ====================
+    let audioCtx = null;
+    function playTone(isCorrect) {
+      if (!state.soundEnabled) return;
+      try {
+        if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        if (audioCtx.state === 'suspended') audioCtx.resume();
+        const now = audioCtx.currentTime;
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        if (isCorrect) {
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(523.25, now);
+          osc.frequency.exponentialRampToValueAtTime(783.99, now + 0.12);
+          gain.gain.setValueAtTime(0.12, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.25);
+          osc.start(now);
+          osc.stop(now + 0.26);
+        } else {
+          osc.type = 'triangle';
+          osc.frequency.setValueAtTime(280, now);
+          osc.frequency.linearRampToValueAtTime(190, now + 0.18);
+          gain.gain.setValueAtTime(0.12, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.22);
+          osc.start(now);
+          osc.stop(now + 0.24);
+        }
+      } catch (e) {
+        // Ignore audio errors
+      }
+    }
+
+    function speakText(text) {
+      if (!('speechSynthesis' in window)) return;
+      try {
+        window.speechSynthesis.cancel();
+        const utter = new SpeechSynthesisUtterance(text);
+        utter.lang = 'en-US';
+        utter.rate = 0.92;
+        window.speechSynthesis.speak(utter);
+      } catch (e) {
+        // Ignore TTS errors
+      }
+    }
+
+    // ==================== UTILITIES ====================
+    function shuffleArray(arr) {
+      const a = [...arr];
+      for (let i = a.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [a[i], a[j]] = [a[j], a[i]];
+      }
+      return a;
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    function getFilteredPool() {
+      return VOCAB_DATA.filter(item => {
+        const unitMatch = state.selectedUnit === 'all' || String(item.unit) === state.selectedUnit;
+        const sectionMatch = state.selectedSections.has(item.section);
+        return unitMatch && sectionMatch;
+      });
+    }
+
+    function buildQuestion(item) {
+      const qType = state.mode === 'mixed'
+        ? (Math.random() < 0.5 ? 'def-to-word' : 'word-to-def')
+        : state.mode;
+
+      // Avoid pairing duplicate English words (remote/remote) or identical definitions (air/broadcast)
+      const normWord = item.word.trim().toLowerCase();
+      const normDef = item.def.trim().toLowerCase();
+
+      // Prefer distractors from same section first so questions feel realistic & fair
+      const sameSectionCandidates = VOCAB_DATA.filter(c =>
+        c.id !== item.id &&
+        c.section === item.section &&
+        c.word.trim().toLowerCase() !== normWord &&
+        c.def.trim().toLowerCase() !== normDef
+      );
+      const otherCandidates = VOCAB_DATA.filter(c =>
+        c.id !== item.id &&
+        c.section !== item.section &&
+        c.word.trim().toLowerCase() !== normWord &&
+        c.def.trim().toLowerCase() !== normDef
+      );
+
+      const distractors = [];
+      const seenValues = new Set([qType === 'def-to-word' ? normWord : normDef]);
+
+      for (const pool of [shuffleArray(sameSectionCandidates), shuffleArray(otherCandidates)]) {
+        for (const cand of pool) {
+          if (distractors.length >= 3) break;
+          const valKey = qType === 'def-to-word'
+            ? cand.word.trim().toLowerCase()
+            : cand.def.trim().toLowerCase();
+          if (!seenValues.has(valKey)) {
+            seenValues.add(valKey);
+            distractors.push(cand);
+          }
+        }
+        if (distractors.length >= 3) break;
+      }
+
+      const options = shuffleArray([item, ...distractors]).map(opt => ({
+        id: opt.id,
+        label: qType === 'def-to-word' ? opt.word : opt.def,
+        isCorrect: opt.id === item.id,
+      }));
+
+      return { item, qType, options };
+    }
+
+    // ==================== VIEW SWITCHING ====================
+    const setupView = document.getElementById('setupView');
+    const quizView = document.getElementById('quizView');
+    const resultsView = document.getElementById('resultsView');
+    const reviewView = document.getElementById('reviewView');
+    const navQuizBtn = document.getElementById('navQuizBtn');
+    const navReviewBtn = document.getElementById('navReviewBtn');
+
+    function showSection(name) {
+      setupView.classList.add('hidden');
+      quizView.classList.add('hidden');
+      resultsView.classList.add('hidden');
+      reviewView.classList.add('hidden');
+
+      if (name === 'setup') setupView.classList.remove('hidden');
+      if (name === 'quiz') quizView.classList.remove('hidden');
+      if (name === 'results') resultsView.classList.remove('hidden');
+      if (name === 'review') reviewView.classList.remove('hidden');
+
+      const isReview = name === 'review';
+      state.activeTab = isReview ? 'review' : 'quiz';
+
+      if (isReview) {
+        navReviewBtn.className = 'px-3 py-1.5 rounded-lg text-xs sm:text-sm font-bold transition bg-white dark:bg-slate-900 text-brand-700 dark:text-brand-300 shadow-sm';
+        navQuizBtn.className = 'px-3 py-1.5 rounded-lg text-xs sm:text-sm font-bold transition text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white';
+        renderReviewTable();
+      } else {
+        navQuizBtn.className = 'px-3 py-1.5 rounded-lg text-xs sm:text-sm font-bold transition bg-white dark:bg-slate-900 text-brand-700 dark:text-brand-300 shadow-sm';
+        navReviewBtn.className = 'px-3 py-1.5 rounded-lg text-xs sm:text-sm font-bold transition text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white';
+      }
+
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      if (window.lucide) lucide.createIcons();
+    }
+
+    // ==================== SETUP LOGIC ====================
+    function updateSetupCount() {
+      const pool = getFilteredPool();
+      document.getElementById('setupTotalCount').textContent = pool.length;
+      const errEl = document.getElementById('sectionError');
+      const startBtn = document.getElementById('startQuizBtn');
+      if (pool.length === 0) {
+        errEl.classList.remove('hidden');
+        startBtn.disabled = true;
+        startBtn.classList.add('opacity-50', 'cursor-not-allowed');
+      } else {
+        errEl.classList.add('hidden');
+        startBtn.disabled = false;
+        startBtn.classList.remove('opacity-50', 'cursor-not-allowed');
+      }
+    }
+
+    document.querySelectorAll('.unit-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        state.selectedUnit = btn.dataset.unit;
+        document.querySelectorAll('.unit-btn').forEach(b => {
+          b.className = 'unit-btn p-3.5 rounded-xl border-2 text-right transition border-slate-200 dark:border-slate-700 hover:border-brand-300';
+        });
+        btn.className = 'unit-btn active p-3.5 rounded-xl border-2 text-right transition border-brand-600 bg-brand-50/70 dark:bg-brand-900/25';
+        updateSetupCount();
+      });
+    });
+
+    document.querySelectorAll('.section-cb').forEach(cb => {
+      cb.addEventListener('change', () => {
+        if (cb.checked) state.selectedSections.add(cb.value);
+        else state.selectedSections.delete(cb.value);
+        const label = cb.closest('.section-chip');
+        if (cb.checked) {
+          label.classList.add('border-brand-600', 'bg-brand-50/70', 'dark:bg-brand-900/25');
+          label.classList.remove('border-slate-200', 'dark:border-slate-700');
+        } else {
+          label.classList.remove('border-brand-600', 'bg-brand-50/70', 'dark:bg-brand-900/25');
+          label.classList.add('border-slate-200', 'dark:border-slate-700');
+        }
+        updateSetupCount();
+      });
+    });
+
+    document.querySelectorAll('.mode-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        state.mode = btn.dataset.mode;
+        document.querySelectorAll('.mode-btn').forEach(b => {
+          b.className = 'mode-btn p-3.5 rounded-xl border-2 text-right transition border-slate-200 dark:border-slate-700 hover:border-brand-300';
+        });
+        btn.className = 'mode-btn active p-3.5 rounded-xl border-2 text-right transition border-brand-600 bg-brand-50/70 dark:bg-brand-900/25';
+      });
+    });
+
+    document.getElementById('shuffleOpt').addEventListener('change', e => {
+      state.shuffle = e.target.checked;
+    });
+    document.getElementById('showArabicAlwaysOpt').addEventListener('change', e => {
+      state.showArabicAlways = e.target.checked;
+    });
+
+    // ==================== QUIZ LOGIC ====================
+    function startQuiz(customPool = null) {
+      const rawPool = customPool || getFilteredPool();
+      if (rawPool.length === 0) return;
+
+      const ordered = state.shuffle ? shuffleArray(rawPool) : [...rawPool];
+      state.questions = ordered.map(item => buildQuestion(item));
+      state.currentIndex = 0;
+      state.answered = false;
+      state.correctCount = 0;
+      state.wrongCount = 0;
+      state.streak = 0;
+      state.mistakes = [];
+      state.resultsBySection = {};
+
+      showSection('quiz');
+      renderQuestion();
+    }
+
+    function renderQuestion() {
+      const q = state.questions[state.currentIndex];
+      if (!q) return;
+
+      state.answered = false;
+      const total = state.questions.length;
+      const num = state.currentIndex + 1;
+
+      document.getElementById('questionCounter').textContent = `سؤال ${num} من ${total}`;
+      document.getElementById('scoreCorrect').textContent = state.correctCount;
+      document.getElementById('scoreWrong').textContent = state.wrongCount;
+
+      const streakBadge = document.getElementById('streakBadge');
+      if (state.streak >= 2) {
+        streakBadge.classList.remove('hidden');
+        document.getElementById('streakCount').textContent = state.streak;
+      } else {
+        streakBadge.classList.add('hidden');
+      }
+
+      document.getElementById('progressBar').style.width = `${((num - 1) / total) * 100}%`;
+
+      document.getElementById('qUnitBadge').textContent = `الوحدة ${q.item.unit}`;
+      document.getElementById('qSectionBadge').textContent = q.item.section;
+
+      const isDefToWord = q.qType === 'def-to-word';
+      document.getElementById('qInstruction').textContent = isDefToWord
+        ? 'اختر الكلمة الصحيحة لهذا التعريف:'
+        : 'اختر التعريف الإنجليزي الصحيح لهذه الكلمة:';
+
+      const promptEl = document.getElementById('qPromptText');
+      promptEl.textContent = isDefToWord ? q.item.def : q.item.word;
+      promptEl.className = isDefToWord
+        ? 'en text-lg sm:text-2xl font-bold text-slate-900 dark:text-white leading-relaxed text-center bg-slate-50 dark:bg-slate-800/70 rounded-2xl px-5 py-6 border border-slate-100 dark:border-slate-800'
+        : 'en text-3xl sm:text-4xl font-extrabold text-brand-700 dark:text-brand-300 text-center bg-slate-50 dark:bg-slate-800/70 rounded-2xl px-5 py-6 border border-slate-100 dark:border-slate-800';
+
+      // Hint box
+      const hintBox = document.getElementById('qHintBox');
+      const hintBtn = document.getElementById('hintBtn');
+      const hasSameDefPair = isDefToWord && (q.item.word === 'air' || q.item.word === 'broadcast');
+      hintBox.innerHTML = `<span class="font-bold">المعنى بالعربي:</span> ${escapeHtml(q.item.ar)}${hasSameDefPair ? ' <span class="block text-xs mt-1 text-amber-700/80 dark:text-amber-300/80">(ملاحظة: الكلمتان air و broadcast لهما نفس التعريف الإنجليزي في الملف)</span>' : ''}`;
+
+      if (state.showArabicAlways || hasSameDefPair) {
+        hintBox.classList.remove('hidden');
+        hintBtn.classList.add('hidden');
+      } else {
+        hintBox.classList.add('hidden');
+        hintBtn.classList.remove('hidden');
+      }
+
+      // Options
+      const container = document.getElementById('optionsContainer');
+      container.innerHTML = '';
+      q.options.forEach((opt, idx) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.dataset.index = idx;
+        btn.className = 'option-card w-full flex items-center justify-between gap-3 px-4 py-3.5 rounded-xl border-2 border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 hover:border-brand-400 hover:bg-brand-50/40 dark:hover:bg-brand-900/15 text-right shadow-sm cursor-pointer';
+        btn.innerHTML = `
+          <span class="w-7 h-7 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 text-xs font-extrabold flex items-center justify-center shrink-0">${idx + 1}</span>
+          <span class="en flex-1 text-left ${isDefToWord ? 'text-base sm:text-lg font-bold' : 'text-sm sm:text-base font-medium leading-snug'}">${escapeHtml(opt.label)}</span>
+          <span class="opt-status w-6 h-6 flex items-center justify-center shrink-0"></span>
+        `;
+        btn.addEventListener('click', () => selectOption(idx));
+        container.appendChild(btn);
+      });
+
+      // Reset feedback & next button
+      document.getElementById('feedbackBox').classList.add('hidden');
+      const nextBtn = document.getElementById('nextBtn');
+      nextBtn.disabled = true;
+      document.getElementById('nextBtnText').textContent = num === total ? 'عرض النتيجة' : 'السؤال التالي';
+
+      if (window.lucide) lucide.createIcons();
+    }
+
+    function selectOption(chosenIndex) {
+      if (state.answered) return;
+      state.answered = true;
+
+      const q = state.questions[state.currentIndex];
+      const chosen = q.options[chosenIndex];
+      const isRight = chosen.isCorrect;
+
+      if (!state.resultsBySection[q.item.section]) {
+        state.resultsBySection[q.item.section] = { correct: 0, total: 0 };
+      }
+      state.resultsBySection[q.item.section].total++;
+
+      if (isRight) {
+        state.correctCount++;
+        state.streak++;
+        state.resultsBySection[q.item.section].correct++;
+      } else {
+        state.wrongCount++;
+        state.streak = 0;
+        state.mistakes.push(q.item);
+      }
+
+      playTone(isRight);
+
+      // Update live counters
+      document.getElementById('scoreCorrect').textContent = state.correctCount;
+      document.getElementById('scoreWrong').textContent = state.wrongCount;
+      const streakBadge = document.getElementById('streakBadge');
+      if (state.streak >= 2) {
+        streakBadge.classList.remove('hidden');
+        document.getElementById('streakCount').textContent = state.streak;
+      } else {
+        streakBadge.classList.add('hidden');
+      }
+
+      // Highlight buttons
+      const btns = document.querySelectorAll('#optionsContainer .option-card');
+      btns.forEach((btn, idx) => {
+        btn.disabled = true;
+        btn.classList.remove('hover:border-brand-400', 'hover:bg-brand-50/40', 'dark:hover:bg-brand-900/15', 'cursor-pointer');
+        const opt = q.options[idx];
+        const statusSpan = btn.querySelector('.opt-status');
+
+        if (opt.isCorrect) {
+          btn.className = 'option-card pulse-once w-full flex items-center justify-between gap-3 px-4 py-3.5 rounded-xl border-2 border-emerald-500 bg-emerald-50 dark:bg-emerald-900/30 text-emerald-900 dark:text-emerald-100 text-right shadow-sm';
+          statusSpan.innerHTML = '<i data-lucide="check-circle-2" class="w-5 h-5 text-emerald-600 dark:text-emerald-400"></i>';
+        } else if (idx === chosenIndex && !opt.isCorrect) {
+          btn.className = 'option-card w-full flex items-center justify-between gap-3 px-4 py-3.5 rounded-xl border-2 border-rose-500 bg-rose-50 dark:bg-rose-900/30 text-rose-900 dark:text-rose-100 text-right shadow-sm';
+          statusSpan.innerHTML = '<i data-lucide="x-circle" class="w-5 h-5 text-rose-600 dark:text-rose-400"></i>';
+        } else {
+          btn.classList.add('opacity-55');
+        }
+      });
+
+      // Show feedback box
+      const fbBox = document.getElementById('feedbackBox');
+      const fbTitle = document.getElementById('feedbackTitle');
+      fbBox.classList.remove('hidden', 'bg-emerald-50', 'border-emerald-200', 'dark:bg-emerald-900/20', 'dark:border-emerald-800', 'bg-rose-50', 'border-rose-200', 'dark:bg-rose-900/20', 'dark:border-rose-800');
+      if (isRight) {
+        fbBox.classList.add('bg-emerald-50', 'border-emerald-200', 'dark:bg-emerald-900/20', 'dark:border-emerald-800');
+        fbTitle.className = 'font-extrabold text-sm sm:text-base flex items-center gap-2 text-emerald-700 dark:text-emerald-300';
+        fbTitle.innerHTML = '<i data-lucide="check-circle-2" class="w-5 h-5"></i> إجابة صحيحة! ممتاز';
+      } else {
+        fbBox.classList.add('bg-rose-50', 'border-rose-200', 'dark:bg-rose-900/20', 'dark:border-rose-800');
+        fbTitle.className = 'font-extrabold text-sm sm:text-base flex items-center gap-2 text-rose-700 dark:text-rose-300';
+        fbTitle.innerHTML = '<i data-lucide="x-circle" class="w-5 h-5"></i> إجابة خاطئة — الإجابة الصحيحة موضحة باللون الأخضر';
+      }
+
+      document.getElementById('fbWord').textContent = q.item.word;
+      document.getElementById('fbPron').textContent = q.item.pron ? `(${q.item.pron})` : '';
+      document.getElementById('fbArabic').textContent = q.item.ar;
+      document.getElementById('fbDef').textContent = q.item.def;
+
+      // Update progress bar including current question
+      const total = state.questions.length;
+      document.getElementById('progressBar').style.width = `${((state.currentIndex + 1) / total) * 100}%`;
+
+      document.getElementById('nextBtn').disabled = false;
+      if (window.lucide) lucide.createIcons();
+    }
+
+    function nextQuestion() {
+      if (!state.answered) return;
+      if (state.currentIndex + 1 < state.questions.length) {
+        state.currentIndex++;
+        renderQuestion();
+      } else {
+        showResults();
+      }
+    }
+
+    function showResults() {
+      const total = state.questions.length;
+      const pct = total > 0 ? Math.round((state.correctCount / total) * 100) : 0;
+
+      document.getElementById('resPercent').textContent = `${pct}%`;
+      document.getElementById('resCorrect').textContent = state.correctCount;
+      document.getElementById('resWrong').textContent = state.wrongCount;
+
+      const heading = document.getElementById('resultHeading');
+      const sub = document.getElementById('resultSubtext');
+      const iconWrap = document.getElementById('resultIconWrap');
+
+      if (pct >= 90) {
+        heading.textContent = 'ما شاء الله! أداء رائع جدًا';
+        sub.textContent = 'أنت جاهز للاختبار بثقة عالية.';
+        iconWrap.className = 'w-16 h-16 mx-auto rounded-2xl bg-emerald-50 dark:bg-emerald-900/30 text-emerald-600 dark:text-emerald-400 flex items-center justify-center';
+      } else if (pct >= 70) {
+        heading.textContent = 'نتيجة ممتازة! باقي لمسة بسيطة';
+        sub.textContent = 'راجع الأخطاء تحت وبتجيب الدرجة الكاملة.';
+        iconWrap.className = 'w-16 h-16 mx-auto rounded-2xl bg-brand-50 dark:bg-brand-900/30 text-brand-600 dark:text-brand-400 flex items-center justify-center';
+      } else {
+        heading.textContent = 'محاولة طيبة! شد حيلك في المراجعة';
+        sub.textContent = 'جرّب إعادة اختبار الأخطاء فقط لترسيخ الكلمات بسرعة.';
+        iconWrap.className = 'w-16 h-16 mx-auto rounded-2xl bg-amber-50 dark:bg-amber-900/30 text-amber-600 dark:text-amber-400 flex items-center justify-center';
+      }
+
+      // Section breakdown
+      const bd = document.getElementById('resBreakdown');
+      bd.innerHTML = '';
+      Object.entries(state.resultsBySection).forEach(([sec, data]) => {
+        const spct = data.total > 0 ? Math.round((data.correct / data.total) * 100) : 0;
+        const card = document.createElement('div');
+        card.className = 'bg-slate-50 dark:bg-slate-800 rounded-xl p-3 border border-slate-100 dark:border-slate-700';
+        card.innerHTML = `
+          <div class="flex items-center justify-between text-xs font-bold">
+            <span class="en">${escapeHtml(sec)}</span>
+            <span>${data.correct}/${data.total} (${spct}%)</span>
+          </div>
+          <div class="w-full h-1.5 bg-slate-200 dark:bg-slate-700 rounded-full mt-2 overflow-hidden">
+            <div class="h-full bg-brand-600 rounded-full" style="width:${spct}%;"></div>
+          </div>
+        `;
+        bd.appendChild(card);
+      });
+
+      // Mistakes list & retry button
+      const retryBtn = document.getElementById('retryMistakesBtn');
+      const listCard = document.getElementById('mistakesListCard');
+      const listEl = document.getElementById('mistakesList');
+
+      if (state.mistakes.length > 0) {
+        retryBtn.classList.remove('hidden');
+        document.getElementById('retryMistakesCount').textContent = state.mistakes.length;
+        listCard.classList.remove('hidden');
+        listEl.innerHTML = state.mistakes.map(item => `
+          <div class="py-3 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+            <div>
+              <div class="flex items-center gap-2 flex-wrap">
+                <span class="en font-extrabold text-base text-slate-900 dark:text-white">${escapeHtml(item.word)}</span>
+                ${item.pron ? `<span class="text-xs font-semibold text-slate-500 dark:text-slate-400">(${escapeHtml(item.pron)})</span>` : ''}
+                <span class="text-[11px] px-2 py-0.5 rounded bg-slate-100 dark:bg-slate-800 text-slate-500 dark:text-slate-400">الوحدة ${item.unit}</span>
+              </div>
+              <div class="en text-sm text-slate-600 dark:text-slate-300 mt-0.5">${escapeHtml(item.def)}</div>
+            </div>
+            <div class="text-sm font-semibold text-slate-800 dark:text-slate-200 sm:text-left">${escapeHtml(item.ar)}</div>
+          </div>
+        `).join('');
+      } else {
+        retryBtn.classList.add('hidden');
+        listCard.classList.add('hidden');
+      }
+
+      showSection('results');
+    }
+
+    // ==================== REVIEW TABLE ====================
+    function renderReviewTable() {
+      const q = document.getElementById('reviewSearch').value.trim().toLowerCase();
+      const unitFilter = document.getElementById('reviewUnitFilter').value;
+      const sectionFilter = document.getElementById('reviewSectionFilter').value;
+
+      const filtered = VOCAB_DATA.filter(item => {
+        if (unitFilter !== 'all' && String(item.unit) !== unitFilter) return false;
+        if (sectionFilter !== 'all' && item.section !== sectionFilter) return false;
+        if (q) {
+          const hay = `${item.word} ${item.pron} ${item.def} ${item.ar}`.toLowerCase();
+          return hay.includes(q);
+        }
+        return true;
+      });
+
+      document.getElementById('reviewCountLabel').textContent = `عرض ${filtered.length} كلمة`;
+
+      const tbody = document.getElementById('reviewTableBody');
+      if (filtered.length === 0) {
+        tbody.innerHTML = `<tr><td colspan="5" class="py-8 text-center text-slate-400">لا توجد نتائج مطابقة للبحث.</td></tr>`;
+        return;
+      }
+
+      tbody.innerHTML = filtered.map((item, idx) => `
+        <tr class="hover:bg-slate-50 dark:hover:bg-slate-800/50 transition">
+          <td class="py-3 px-3 text-center text-xs font-bold text-slate-400">${idx + 1}</td>
+          <td class="py-3 px-3 text-right align-top whitespace-nowrap">
+            <div class="en font-extrabold text-slate-900 dark:text-white">${escapeHtml(item.word)}</div>
+            ${item.pron ? `<div class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">${escapeHtml(item.pron)}</div>` : ''}
+            <div class="text-[10px] text-brand-600 dark:text-brand-400 font-semibold mt-0.5">و${item.unit} • <span class="en">${escapeHtml(item.section)}</span></div>
+          </td>
+          <td class="py-3 px-3 text-left align-top en text-slate-700 dark:text-slate-200 font-medium">
+            ${state.hideDefInReview
+              ? `<button type="button" class="reveal-def-btn px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 text-xs font-arabic text-slate-500 hover:bg-slate-200 dark:hover:bg-slate-700 transition" data-def="${escapeHtml(item.def)}">اضغط لإظهار التعريف</button>`
+              : escapeHtml(item.def)
+            }
+          </td>
+          <td class="py-3 px-3 text-right align-top text-slate-800 dark:text-slate-200 font-medium">${escapeHtml(item.ar)}</td>
+          <td class="py-3 px-3 text-center align-top">
+            <button type="button" class="review-speak-btn p-2 rounded-lg text-slate-500 hover:text-brand-600 hover:bg-brand-50 dark:hover:bg-brand-900/30 transition" data-word="${escapeHtml(item.word)}" title="اسمع النطق">
+              <i data-lucide="volume-2" class="w-4 h-4"></i>
+            </button>
+          </td>
+        </tr>
+      `).join('');
+
+      tbody.querySelectorAll('.review-speak-btn').forEach(btn => {
+        btn.addEventListener('click', () => speakText(btn.dataset.word));
+      });
+      tbody.querySelectorAll('.reveal-def-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          btn.outerHTML = `<span class="en font-medium">${escapeHtml(btn.dataset.def)}</span>`;
+        });
+      });
+
+      if (window.lucide) lucide.createIcons();
+    }
+
+    // ==================== EVENT LISTENERS ====================
+    document.getElementById('startQuizBtn').addEventListener('click', () => startQuiz());
+    document.getElementById('openReviewFromSetupBtn').addEventListener('click', () => showSection('review'));
+    document.getElementById('navReviewBtn').addEventListener('click', () => showSection('review'));
+    document.getElementById('navQuizBtn').addEventListener('click', () => {
+      if (state.questions.length > 0 && state.currentIndex < state.questions.length && quizView.classList.contains('hidden') && !resultsView.classList.contains('hidden')) {
+        showSection('results');
+      } else if (state.questions.length > 0 && state.currentIndex < state.questions.length && state.activeTab === 'review') {
+        showSection('setup');
+      } else {
+        showSection('setup');
+      }
+    });
+    document.getElementById('homeLogoBtn').addEventListener('click', () => showSection('setup'));
+    document.getElementById('exitQuizBtn').addEventListener('click', () => showSection('setup'));
+    document.getElementById('backToSetupBtn').addEventListener('click', () => showSection('setup'));
+    document.getElementById('restartSameBtn').addEventListener('click', () => startQuiz());
+    document.getElementById('retryMistakesBtn').addEventListener('click', () => startQuiz(state.mistakes));
+    document.getElementById('nextBtn').addEventListener('click', nextQuestion);
+
+    document.getElementById('hintBtn').addEventListener('click', () => {
+      document.getElementById('qHintBox').classList.remove('hidden');
+      document.getElementById('hintBtn').classList.add('hidden');
+    });
+
+    document.getElementById('speakPromptBtn').addEventListener('click', () => {
+      const q = state.questions[state.currentIndex];
+      if (!q) return;
+      speakText(q.qType === 'def-to-word' ? q.item.def : q.item.word);
+    });
+
+    document.getElementById('speakWordFeedbackBtn').addEventListener('click', () => {
+      const q = state.questions[state.currentIndex];
+      if (!q) return;
+      speakText(q.item.word);
+    });
+
+    // Review filters
+    document.getElementById('reviewSearch').addEventListener('input', renderReviewTable);
+    document.getElementById('reviewUnitFilter').addEventListener('change', renderReviewTable);
+    document.getElementById('reviewSectionFilter').addEventListener('change', renderReviewTable);
+    document.getElementById('toggleHideDefBtn').addEventListener('click', (e) => {
+      state.hideDefInReview = !state.hideDefInReview;
+      const btn = e.currentTarget;
+      btn.querySelector('span').textContent = state.hideDefInReview
+        ? 'إظهار جميع التعريفات'
+        : 'إخفاء التعريف للاختبار الذاتي';
+      renderReviewTable();
+    });
+
+    // Sound toggle
+    const soundBtn = document.getElementById('soundToggleBtn');
+    soundBtn.addEventListener('click', () => {
+      state.soundEnabled = !state.soundEnabled;
+      soundBtn.innerHTML = state.soundEnabled
+        ? '<i data-lucide="volume-2" class="w-4 h-4"></i>'
+        : '<i data-lucide="volume-x" class="w-4 h-4"></i>';
+      if (window.lucide) lucide.createIcons();
+    });
+
+    // Dark mode toggle
+    const themeBtn = document.getElementById('themeToggleBtn');
+    try {
+      if (localStorage.getItem('vocab_theme') === 'dark') {
+        document.documentElement.classList.add('dark');
+        themeBtn.innerHTML = '<i data-lucide="sun" class="w-4 h-4"></i>';
+      }
+    } catch (e) {}
+
+    themeBtn.addEventListener('click', () => {
+      const isDark = document.documentElement.classList.toggle('dark');
+      try { localStorage.setItem('vocab_theme', isDark ? 'dark' : 'light'); } catch (e) {}
+      themeBtn.innerHTML = isDark
+        ? '<i data-lucide="sun" class="w-4 h-4"></i>'
+        : '<i data-lucide="moon" class="w-4 h-4"></i>';
+      if (window.lucide) lucide.createIcons();
+    });
+
+    // Keyboard shortcuts
+    document.addEventListener('keydown', (e) => {
+      if (quizView.classList.contains('hidden')) return;
+      if (['1', '2', '3', '4'].includes(e.key) && !state.answered) {
+        const idx = parseInt(e.key, 10) - 1;
+        selectOption(idx);
+      } else if ((e.key === 'Enter' || e.key === ' ') && state.answered) {
+        e.preventDefault();
+        nextQuestion();
+      }
+    });
+
+    // Init
+    updateSetupCount();
+    if (window.lucide) lucide.createIcons();
+  </script>
+</body>
+</html>
